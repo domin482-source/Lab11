@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.Vector;
 
 public class BST<T extends Comparable> {
     private Node<T> root;
@@ -197,5 +198,40 @@ public class BST<T extends Comparable> {
         return doGetValuesInOrder(root,new ArrayList<T>());
     }
     public Integer getHeight() { return calcTreeHeight(root); }
+
+
+    private boolean inRange(T val, T low, T high) {
+        if (val.compareTo(low) >= 0 && val.compareTo(high) <= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public Vector<T> valuesBetween(T low, T high) {
+        Vector<T> res = new Vector<>();
+        ArrayList<T> valuesInOrder = getValuesInOrder();
+
+        for (int i = 0; i < valuesInOrder.size(); i++){
+
+            if(inRange(valuesInOrder.get(i), low, high)){
+                res.add(valuesInOrder.get(i));
+                continue;
+            }
+            if (valuesInOrder.get(i).compareTo(high) > 0) {
+                break;
+            }
+        }
+        return res;
+    }
+
+    public void printValuesBetween(T low, T high) {
+        Vector<T> values = valuesBetween(low, high);
+
+        if (!values.isEmpty()) {
+            for (int i = 0; i < values.size(); i++) {
+                System.out.print(", " + values.get(i));
+            }
+        } else { System.out.println("This tree is empty"); }
+    }
 
 }

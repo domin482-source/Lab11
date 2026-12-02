@@ -28,7 +28,7 @@ public class Main {
         int option;
         int val;
         do {
-            System.out.print("\n0 - Quit, 1 - Insert, 2 - Find, 3 - Remove, 4 - PrintTrees: ");
+            System.out.print("\n0 - Quit, 1 - Insert, 2 - Find, 3 - Remove, 4 - PrintTrees, 5 - PrintValuesBetween: ");
             option = scanner.nextInt();
             switch (option) {
                 case 0:
@@ -85,6 +85,16 @@ public class Main {
                     System.out.println("\nRecursively built tree:");
                     myRTree.printTree();
                     break;
+                case 5:
+                    System.out.println("Low: ");
+                    int low = scanner.nextInt();
+                    System.out.println("High: ");
+                    int high = scanner.nextInt();
+
+                    System.out.println("Non recursively built tree:");
+                    myTree.printValuesBetween(low, high);
+                    System.out.println("Recursively built tree:");
+                    myRTree.printValuesBetween(low, high);
             }
         } while (option != 0);
     }
